@@ -11,7 +11,7 @@ Veja [docs/PLANO.md](docs/PLANO.md).
 
 ## Princípios
 - Transparência: o agente é visível ao colaborador (ícone na bandeja). Sem modo oculto.
-- Minimização de dados (LGPD): sem keylogger e sem screenshots no MVP; títulos de janela opcionais por política.
+- Minimização de dados (LGPD): sem keylogger e sem gravação de telas; títulos de janela e visualização da tela ao vivo são opcionais por política (desligados por padrão, avisam o colaborador e ficam auditados).
 - Isolamento por organização (`org_id`) na camada de aplicação.
 
 ## Desenvolvimento local

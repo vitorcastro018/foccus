@@ -8,7 +8,8 @@ App de bandeja (.NET 8 / WinForms) que roda na sessão do usuário, **sem precis
 - A cada ~60 s envia o lote para `/api/agent/ingest`; se estiver offline, mantém a fila e tenta de novo.
 - Tela bloqueada não conta. Suspensão/hibernação (intervalos > 10 s) não conta.
 - **Sites (sem extensão):** quando o app em foco é um navegador (Chrome, Edge, Brave, Opera, Vivaldi, Firefox), acompanha a **guia ativa** (leitura a cada 1 s da barra de endereços via UI Automation) e guarda **somente o domínio** (`github.com`) — nunca caminho, query ou título. Ligado/desligado em *Configurações → Coletar sites*. Melhor esforço: depende de o navegador expor a barra de endereços; falhas aparecem no `agent.log` ("site: não foi possível ler…").
-- **Não** captura teclas, telas nem conteúdo. Títulos de janela só se a política da organização permitir.
+- **Tela ao vivo (opcional, desligada por padrão):** se o admin ligar em *Configurações*, ao abrir a tela de uma máquina no painel o agente passa a enviar quadros JPEG (~1/s, reduzidos) do monitor da janela em foco. Fora disso não captura nada (só pergunta ao servidor, a cada 4 s, se há alguém assistindo). O colaborador recebe aviso, o ícone da bandeja fica vermelho, e cada visualização é registrada em auditoria. Os quadros ficam só em memória no servidor e são descartados ao parar.
+- **Não** captura teclas nem conteúdo, e não grava telas. Títulos de janela só se a política da organização permitir.
 - Ícone sempre visível na bandeja + aviso ao iniciar. Chave do dispositivo guardada com DPAPI.
 
 ## Compilar e rodar

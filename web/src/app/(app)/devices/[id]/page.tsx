@@ -34,6 +34,7 @@ export default async function DevicePage({ params, searchParams }: { params: { i
         subtitle={`${device.windows_user ?? "usuário desconhecido"} · agente ${device.agent_version ?? "—"} · visto ${fmtAgo(device.last_seen_at)}`}
         right={
           <div className="flex flex-wrap items-center gap-4">
+            {s.role === "admin" && <Link href={`/devices/${device.id}/live`} className="btn-ghost">🖥 Ver tela ao vivo</Link>}
             <StatusDot online={online} />
             <PeriodTabs base={`/devices/${device.id}`} days={days} />
           </div>

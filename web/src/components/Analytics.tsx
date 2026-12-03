@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { q } from "@/lib/db";
 import { ONLINE_WINDOW_MIN } from "@/lib/queries";
-import { categories, heatmap, kpis, machineComparison, series, topApps, topSites } from "@/lib/analytics";
+import { categories, heatmap, kpis, machineComparison, series, topApps, topSites, type Scope } from "@/lib/analytics";
 import { appLabel, fmtDuration } from "@/lib/format";
 import { CategoryBadge, Stat } from "@/components/ui";
 import { Donut, HBars, Heatmap, LineChart, MachinesStack, StackedBars } from "@/components/charts";
@@ -32,7 +32,7 @@ function Card({ title, right, children, className = "" }: { title: string; right
 }
 
 /** Bloco de análise reutilizado no dashboard (equipe toda ou uma máquina) e na página da máquina. */
-export async function Analytics({ orgId, days, device }: { orgId: string; days: number; device?: string }) {
+export async function Analytics({ orgId, days, device }: { orgId: string; days: number; device?: Scope }) {
   const [k, buckets, heat, apps, cats, sites, machines, online] = await Promise.all([
     kpis(orgId, days, device),
     series(orgId, days, device),

@@ -8,8 +8,8 @@ import { revokeToken, saveOrg } from "./actions";
 
 export default async function Settings() {
   const s = requireSession();
-  const [org] = await q<{ name: string; retention_days: number; collect_window_titles: boolean; collect_sites: boolean; idle_mode: string }>(
-    "select name, retention_days, collect_window_titles, collect_sites, idle_mode from organizations where id=$1",
+  const [org] = await q<{ name: string; retention_days: number; collect_window_titles: boolean; collect_sites: boolean; idle_mode: string; live_view: boolean }>(
+    "select name, retention_days, collect_window_titles, collect_sites, idle_mode, live_view from organizations where id=$1",
     [s.orgId]
   );
   const tokens = await q<{ id: string; created_at: string; expires_at: string | null; revoked: boolean }>(
@@ -73,6 +73,16 @@ export default async function Settings() {
           <label className="flex items-center gap-3 text-sm">
             <input type="checkbox" name="sites" defaultChecked={org.collect_sites} disabled={!admin} className="h-4 w-4 accent-brand" />
             Coletar sites acessados no navegador (o agente lê só o domínio da barra de endereços — nunca a URL completa)
+          </label>
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" name="live" defaultChecked={org.live_view} disabled={!admin} className="mt-1 h-4 w-4 accent-brand" />
+            <span>
+              Permitir ver a tela das máquinas em tempo real (somente administradores)
+              <span className="block text-muted">
+                O colaborador é avisado e o ícone do agente muda enquanto alguém assiste. Cada visualização fica registrada
+                (quem, qual máquina, quando). As imagens não são gravadas nem guardadas. Informe a equipe sobre este monitoramento (LGPD).
+              </span>
+            </span>
           </label>
           <fieldset className="space-y-2">
             <legend className="label">Ociosidade: o que conta como atividade?</legend>

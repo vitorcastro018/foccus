@@ -34,6 +34,6 @@ export async function POST(req: Request) {
 }
 
 async function policy(orgId: string) {
-  const [o] = await q<{ collect_window_titles: boolean; collect_sites: boolean; idle_mode: string }>("select collect_window_titles, collect_sites, idle_mode from organizations where id=$1", [orgId]);
-  return { collect_window_titles: !!o?.collect_window_titles, collect_sites: !!o?.collect_sites, idle_mode: o?.idle_mode ?? "clicks", idle_threshold_seconds: 300, flush_interval_seconds: 60 };
+  const [o] = await q<{ collect_window_titles: boolean; collect_sites: boolean; idle_mode: string; live_view: boolean }>("select collect_window_titles, collect_sites, idle_mode, live_view from organizations where id=$1", [orgId]);
+  return { collect_window_titles: !!o?.collect_window_titles, collect_sites: !!o?.collect_sites, idle_mode: o?.idle_mode ?? "clicks", live_view: !!o?.live_view, idle_threshold_seconds: 300, flush_interval_seconds: 60 };
 }

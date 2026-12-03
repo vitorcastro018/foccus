@@ -36,9 +36,10 @@ export async function saveOrg(fd: FormData) {
   const sites = fd.get("sites") === "on";
   const retention = Math.min(3650, Math.max(7, Number(fd.get("retention") ?? 90) || 90));
   const idleMode = fd.get("idle_mode") === "clicks_keyboard" ? "clicks_keyboard" : "clicks";
+  const live = fd.get("live") === "on";
   await q(
-    "update organizations set collect_window_titles=$2, retention_days=$3, collect_sites=$4, idle_mode=$5 where id=$1",
-    [s.orgId, titles, retention, sites, idleMode]
+    "update organizations set collect_window_titles=$2, retention_days=$3, collect_sites=$4, idle_mode=$5, live_view=$6 where id=$1",
+    [s.orgId, titles, retention, sites, idleMode, live]
   );
   revalidatePath("/settings");
 }
